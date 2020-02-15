@@ -89,7 +89,7 @@ python scripts/split_files.py --hdf5_input=SawyerLaundryLayout_aligned_dataset.h
 
 Place the text files where the `video_prediction/roboturk_split_video.py` can view it, specifically on these [lines](https://github.com/StanfordVL/roboturk_real_dataset/blob/master/video_prediction/roboturk_split_video.py#L215).
 
-Change the directories in the data generators in `video_prediction/run_svl_towel_datagen.sh` and `video_prediction/run_svl_towel.sh` to where your data is stored and the github directory is stored.
+Change the directories in the data generators in `video_prediction/run_svl_towel_datagen.sh` and `video_prediction/run_svl_towel.sh` to where your data is stored and the github directory is stored. Then run the following scripts:
 
 ```
 bash run_svl_towel_datagen.sh
