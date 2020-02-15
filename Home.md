@@ -1,0 +1,69 @@
+# Welcome to the Roboturk Real Robot Dataset Wiki!
+
+We present basic code blocks to download, parse the dataset, and then train the video prediction model.
+
+## Installation and Downloads
+
+You can install the parsing and video prediction related scripts and run the following commands for the repository:
+
+```
+git clone https://github.com/StanfordVL/roboturk_real_dataset.git
+cd roboturk_real_dataset
+pip install -e .
+``` 
+We have three portions of the dataset, one for each task: 
+
+1. Laundry Layout (17.2 GB)
+2. Object Search (18.8 GB)
+3. Tower Creation (18.8 GB)
+
+```
+# Full Dataset
+
+# Laundry Layout
+wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerLaundryLayout_dataset.zip 
+# Object Search
+wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerObjectSearch_dataset.zip
+# Tower Creation
+wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerTowerCreation_dataset.zip
+```
+
+We also have the respective miniature version of the dataset where we subsampled ten demonstrations from each larger dataset which is easier for exploration.
+
+1. Laundry Layout (202 MB)
+2. Object Search (355 MB)
+3. Tower Creation (310 MB)
+
+```
+# Mini Dataset
+
+# Laundry Layout
+wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerLaundryLayout_mini_dataset.zip
+# Object Search
+wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerObjectSearch_mini_dataset.zip
+# Tower Creation
+wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerTowerCreation_mini_dataset.zip
+```
+
+## Parsing the Dataset
+
+We have implemented scripts to iterate through the HDF5 file and split the resulting demonstrations into train/val/test for the purposes of video prediction.
+
+Here's an example code block for reading in the demonstrations, the full code exists under `scripts/parse_aligned_hdf5.py`:
+```
+f = h5py.File('SawyerLaundryLayout, 'r')
+data = f['data']
+
+for key in data.keys():
+    user = data[key]
+    demo_ids = user.keys()
+       
+    for demo_id in demo_ids:
+        all_demo_attrs = dict(user[demo_id].attrs)
+        robot_obs_keys = user[demo_id]['robot_observation'].keys()
+        user_keys = user[demo_id]['user_control'].keys()
+```
+
+## Training the Video Prediction Model
+
+Coming soon.
