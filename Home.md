@@ -31,7 +31,7 @@ wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerTowe
 unzip SawyerTowerCreation_dataset.zip
 ```
 
-We also have the respective miniature version of the dataset where we subsampled ten demonstrations from each larger dataset which is easier for exploration.
+We also have the respective miniature version of the dataset where we subsampled 10 demonstrations from each larger dataset, making it easier for exploration.
 
 1. Laundry Layout (202 MB)
 2. Object Search (355 MB)
