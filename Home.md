@@ -22,10 +22,13 @@ We have three portions of the dataset, one for each task:
 
 # Laundry Layout
 wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerLaundryLayout_dataset.zip 
+unzip SawyerLaundryLayout_dataset.zip 
 # Object Search
 wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerObjectSearch_dataset.zip
+unzip SawyerObjectSearch_dataset.zip
 # Tower Creation
 wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerTowerCreation_dataset.zip
+unzip SawyerTowerCreation_dataset.zip
 ```
 
 We also have the respective miniature version of the dataset where we subsampled ten demonstrations from each larger dataset which is easier for exploration.
@@ -39,17 +42,20 @@ We also have the respective miniature version of the dataset where we subsampled
 
 # Laundry Layout
 wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerLaundryLayout_mini_dataset.zip
+unzip SawyerLaundryLayout_mini_dataset.zip
 # Object Search
 wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerObjectSearch_mini_dataset.zip
+unzip SawyerObjectSearch_mini_dataset.zip
 # Tower Creation
 wget http://downloads.cs.stanford.edu/downloads/roboturk_real_dataset/SawyerTowerCreation_mini_dataset.zip
+unzip SawyerTowerCreation_mini_dataset.zip
 ```
 
 ## Parsing the Dataset
 
 We have implemented scripts to iterate through the HDF5 file and split the resulting demonstrations into train/val/test for the purposes of video prediction.
 
-Here's an example code block for reading in the demonstrations, the full code exists under `scripts/parse_aligned_hdf5.py`:
+Here's an example code block for reading in the demonstrations:
 ```
 f = h5py.File('SawyerLaundryLayout, 'r')
 data = f['data']
@@ -64,6 +70,19 @@ for key in data.keys():
         user_keys = user[demo_id]['user_control'].keys()
 ```
 
+Alternatively, you can run the full python script with the HDF5 input as the flag.
+```
+python scripts/parse_aligned_hdf5.py --hdf5_input=SawyerLaundryLayout_aligned_dataset.hdf5
+```
+
 ## Training the Video Prediction Model
 
-Coming soon.
+We will walk through the generation of the data and then the training.
+
+We split the data using two scripts:
+
+```
+python scripts/generate_files.py --hdf5_input=SawyerLaundryLayout_aligned_dataset.hdf5 --output=all_demos.txt --video_dir=SaywerLaundryLayout
+
+python scripts/split_files.py --hdf5_input=SawyerLaundryLayout_aligned_dataset.hdf5 --files=all_demo.txt --train_split=0.7 --eval_split=0.2 --test_split=0.1 --problem=SawyerLaundryLayout
+```
