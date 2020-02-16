@@ -31,4 +31,10 @@
                 * joint_states_gripper_times: dataset of (num_timestamps)
             * user_control: group for user control related inputs
                 * user_control: dataset of (num_timestamps, 22) shape which consists of controller specific information
-                * robot observation
+                    * [0-6] target joint position for IK Controller: User phone commands were converted into joint positions with IK (Inverse Kinematics) and fed to a joint position controller - these are the target joint positions of the controller
+                    * [7-9] change in position of the iPhone in 3D space
+                    * [10] sensitivity of the phone which represents a multiplier of velocity from phone to robot
+                    * [11-19] flattened 3D rotation matrix of the phone
+                    * [20] boolean: 0 if user was not grasping, 1 if user was grasping
+                    * [21] UTC timestamp
+                * user_control_times: dataset of (num_timestamps)
