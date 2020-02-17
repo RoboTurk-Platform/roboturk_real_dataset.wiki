@@ -56,7 +56,7 @@ unzip SawyerTowerCreation_mini_dataset.zip
 We have implemented scripts to iterate through the HDF5 file and split the resulting demonstrations into train/val/test for the purposes of video prediction.
 
 Here's an example code block for reading in the demonstrations:
-```
+``` python
 f = h5py.File('SawyerLaundryLayout, 'r')
 data = f['data']
 
