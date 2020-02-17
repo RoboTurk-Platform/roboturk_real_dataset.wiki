@@ -92,7 +92,7 @@ python scripts/generate_files.py \
 
 python scripts/split_files.py \
 --hdf5_input=SawyerLaundryLayout_aligned_dataset.hdf5 \
---files=all_demo.txt \
+--files=all_demos.txt \
 --train_split=0.7 \
 --eval_split=0.2 \
 --test_split=0.1 \
