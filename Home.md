@@ -53,7 +53,7 @@ unzip SawyerTowerCreation_mini_dataset.zip
 
 ## Parsing the Dataset
 
-We have implemented scripts to iterate through the HDF5 file and split the resulting demonstrations into train/val/test for the purposes of video prediction.
+We have implemented scripts to iterate through the HDF5 file and split the resulting demonstrations into train/val/test for the purposes of video prediction. We have provided documentation on the HDF5 file under the [HDF5 page](https://github.com/StanfordVL/roboturk_real_dataset/wiki/HDF5-Structure-Documentation) on the wiki.
 
 Here's an example code block for reading in the demonstrations:
 ``` python
