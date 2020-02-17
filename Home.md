@@ -6,7 +6,7 @@ We present basic code blocks to download, parse the dataset, and then train the 
 
 You can install the parsing and video prediction related scripts and run the following commands for the repository:
 
-```
+``` shell
 git clone https://github.com/StanfordVL/roboturk_real_dataset.git
 cd roboturk_real_dataset
 pip install -e .
@@ -17,7 +17,7 @@ We have three portions of the dataset, one for each task:
 2. Object Search (18.8 GB)
 3. Tower Creation (18.8 GB)
 
-```
+``` shell
 # Full Dataset
 
 # Laundry Layout
@@ -37,7 +37,7 @@ We also have the respective miniature version of the dataset where we subsampled
 2. Object Search (355 MB)
 3. Tower Creation (310 MB)
 
-```
+``` shell
 # Mini Dataset
 
 # Laundry Layout
@@ -71,8 +71,10 @@ for key in data.keys():
 ```
 
 Alternatively, you can run the full python script with the HDF5 input as the flag.
-```
+``` shell
+
 python scripts/parse_aligned_hdf5.py --hdf5_input=SawyerLaundryLayout_aligned_dataset.hdf5
+
 ```
 
 ## Training the Video Prediction Model
@@ -81,17 +83,21 @@ We will walk through the generation of the data and then the training.
 
 We split the data using two scripts:
 
-```
+``` shell 
+
 python scripts/generate_files.py --hdf5_input=SawyerLaundryLayout_aligned_dataset.hdf5 --output=all_demos.txt --video_dir=SaywerLaundryLayout
 
 python scripts/split_files.py --hdf5_input=SawyerLaundryLayout_aligned_dataset.hdf5 --files=all_demo.txt --train_split=0.7 --eval_split=0.2 --test_split=0.1 --problem=SawyerLaundryLayout
+
 ```
 
 Place the text files where the `video_prediction/roboturk_split_video.py` can view it, specifically on these [lines](https://github.com/StanfordVL/roboturk_real_dataset/blob/master/video_prediction/roboturk_split_video.py#L215).
 
 Change the directories in the data generators in `video_prediction/run_svl_towel_datagen.sh` and `video_prediction/run_svl_towel.sh` to where your data is stored and the github directory is stored. Then run the following scripts:
 
-```
+``` shell
+
 bash run_svl_towel_datagen.sh
 bash run_svl_towel.sh
+
 ```
