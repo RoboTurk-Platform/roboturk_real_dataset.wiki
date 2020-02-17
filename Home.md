@@ -9,7 +9,7 @@ You can install the parsing and video prediction related scripts and run the fol
 ``` shell
 git clone https://github.com/StanfordVL/roboturk_real_dataset.git
 cd roboturk_real_dataset
-pip install -e .
+pip install -r requirements.txt
 ``` 
 We have three portions of the dataset, one for each task: 
 
