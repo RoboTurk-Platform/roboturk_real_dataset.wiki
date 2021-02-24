@@ -18,7 +18,7 @@
                     * [0-2] position (x,y,z)
                     * [3-7] quaternion (x,y,z,w)
                 * eef_times: dataset of (num_timestamps)
-                * joint_states_arm: dataset of (num_timestamps, 27) shape where each of the 9 joints is represented by the JointState message (the nine joints are represented by their ROSBAG names: ['head_pan', 'right_j0', 'right_j1', 'right_j2', 'right_j3', 'right_j4', 'right_j5', 'right_j6', 'torso_t0']. For the most part, head_pan and torso should be zeros)
+                * joint_states_arm: dataset of (num_timestamps, 27) shape where each of the 9 joints is represented by the JointState message (the nine joints are in order by their ROSBAG names: ['head_pan', 'right_j0', 'right_j1', 'right_j2', 'right_j3', 'right_j4', 'right_j5', 'right_j6', 'torso_t0']. For the most part, head_pan and torso should be zeros)
                     * [0] the position of the first joint (rad or m)
                     * [1] the velocity of the first joint (rad/s or m/s)
                     * [2] the effort that is applied in the first joint
