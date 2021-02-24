@@ -1,6 +1,6 @@
 # Welcome to the Roboturk Real Robot Dataset Wiki!
 
-We present basic code blocks to download, parse the dataset, and then train the video prediction model.
+We present basic code blocks to download, parse the dataset, and then train the video prediction model. A full breakdown of the HDF5 structure is in another page (HDF5 Structure Documentation)
 
 ## Installation and Downloads
 
